@@ -1,0 +1,247 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131d" />
+  <meta name="description" content="LifeOS — a calm, private space to organize your day." />
+  <title>LifeOS — Your day, in focus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">L</span>
+        <span>life<span class="brand-light">os</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="nav">
+        <button class="nav-link active" data-view="overview">◫ Overview</button>
+        <button class="nav-link" data-view="tasks">✓ My tasks</button>
+        <button class="nav-link" data-view="habits">◷ Habits</button>
+        <button class="nav-link" data-view="notes">▤ Quick notes</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <strong>Your space, your data.</strong>
+          <p>Everything stays in this browser.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">Y</div>
+          <div>
+            <strong>Your workspace</strong>
+            <span>Personal edition</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb">
+          Workspace / <strong id="breadcrumbCurrent">Overview</strong>
+        </div>
+        <div class="top-actions">
+          <span class="today-chip" id="todayChip"></span>
+          <button class="icon-button" id="themeToggle">☼</button>
+        </div>
+      </header>
+
+      <section class="page" id="overviewView">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div>
+            <h1 id="greeting">Good day. <span>Make it count.</span></h1>
+            <p class="subheading">
+              A little progress every day adds up to big results.
+            </p>
+          </div>
+          <button class="primary-button" id="quickAddButton">＋ Add a task</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">Tasks completed</div>
+            <div class="stat-value" id="completedStat">0</div>
+            <div class="stat-foot">Across your workspace</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">Still to do</div>
+            <div class="stat-value" id="pendingStat">0</div>
+            <div class="stat-foot">Keep your momentum going</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">Habits today</div>
+            <div class="stat-value" id="habitsStat">0</div>
+            <div class="stat-foot">Small actions, repeated</div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">STAY ON TRACK</div>
+                <h2>Today's tasks</h2>
+              </div>
+              <button class="text-button" data-goto="tasks">View all →</button>
+            </div>
+
+            <div id="overviewTasks" class="task-list"></div>
+
+            <button class="add-inline" id="inlineAdd">
+              ＋ Add another task
+            </button>
+          </section>
+
+          <section class="panel focus-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">A MOMENT FOR YOU</div>
+                <h2>Daily focus</h2>
+              </div>
+              <span class="focus-sparkle">✳</span>
+            </div>
+
+            <p class="focus-quote">
+              “The secret of getting ahead is getting started.”
+            </p>
+            <span class="quote-author">— Mark Twain</span>
+            <div class="focus-divider"></div>
+            <div class="focus-bottom">
+              One thing at a time. You've got this.
+            </div>
+          </section>
+        </div>
+
+        <section class="panel habit-preview">
+          <div class="panel-heading">
+            <h2>Daily habits</h2>
+            <button class="text-button" data-goto="habits">
+              Manage habits →
+            </button>
+          </div>
+          <div id="overviewHabits" class="habit-row"></div>
+        </section>
+      </section>
+
+      <section class="page hidden" id="tasksView">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">MAKE IT HAPPEN</div>
+            <h1>Your tasks</h1>
+            <p class="subheading">Turn plans into progress.</p>
+          </div>
+          <button class="primary-button" id="tasksAddButton">＋ New task</button>
+        </div>
+
+        <section class="panel">
+          <div class="task-toolbar">
+            <div class="filter-tabs">
+              <button class="filter-tab selected" data-filter="all">All tasks</button>
+              <button class="filter-tab" data-filter="active">To do</button>
+              <button class="filter-tab" data-filter="done">Completed</button>
+            </div>
+            <span class="muted" id="taskSummary"></span>
+          </div>
+          <div id="allTasks" class="task-list full-task-list"></div>
+        </section>
+      </section>
+
+      <section class="page hidden" id="habitsView">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">CONSISTENCY OVER INTENSITY</div>
+            <h1>Your habits</h1>
+            <p class="subheading">Show up for the small things that matter.</p>
+          </div>
+          <button class="primary-button" id="addHabitButton">＋ Add habit</button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Today's check-in</h2>
+            <span class="date-pill" id="habitDate"></span>
+          </div>
+          <div id="allHabits" class="all-habits"></div>
+        </section>
+      </section>
+
+      <section class="page hidden" id="notesView">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">CLEAR YOUR MIND</div>
+            <h1>Quick notes</h1>
+            <p class="subheading">Capture thoughts before they disappear.</p>
+          </div>
+        </div>
+
+        <section class="panel notes-panel">
+          <label for="notesArea">YOUR NOTEBOOK</label>
+          <textarea id="notesArea" placeholder="Write something..."></textarea>
+          <div class="notes-foot">
+            <span>Saved automatically on this device.</span>
+            <span id="charCount">0 characters</span>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="modal">
+    <form id="taskForm" method="dialog">
+      <div class="modal-head">
+        <h2>Add a task</h2>
+        <button type="button" id="closeTaskDialog">×</button>
+      </div>
+
+      <label for="taskInput">What needs to get done?</label>
+      <input id="taskInput" maxlength="100" required />
+
+      <label for="taskPriority">Priority</label>
+      <select id="taskPriority">
+        <option value="normal">Normal</option>
+        <option value="high">High priority</option>
+        <option value="low">Low priority</option>
+      </select>
+
+      <button class="primary-button modal-submit" type="submit">
+        Create task
+      </button>
+    </form>
+  </dialog>
+
+  <dialog id="habitDialog" class="modal">
+    <form id="habitForm" method="dialog">
+      <div class="modal-head">
+        <h2>Add a habit</h2>
+        <button type="button" id="closeHabitDialog">×</button>
+      </div>
+
+      <label for="habitInput">Habit name</label>
+      <input id="habitInput" maxlength="50" required />
+
+      <button class="primary-button modal-submit" type="submit">
+        Add habit
+      </button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
